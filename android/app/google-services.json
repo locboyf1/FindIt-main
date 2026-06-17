@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "642517302555",
+    "project_id": "fintit-44beb",
+    "storage_bucket": "fintit-44beb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:642517302555:android:30945f6e07631c55dfa7be",
+        "android_client_info": {
+          "package_name": "com.finditapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "642517302555-qg5nob4uilqcm7j9pmpiciue934f3sjg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.finditapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "642517302555-v9meqv1mkqv9plsivgjggo4p7lpmujho.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCu5NnTGML-dA8QPSzNv9ZwVVuVyIrv5Hs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "642517302555-v9meqv1mkqv9plsivgjggo4p7lpmujho.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
