@@ -8,7 +8,7 @@ import { decryptMessage, formatTime } from "@/services/utilities-service";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, FlatList, Image, KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, FlatList, Image, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ChatScreen() {
@@ -144,7 +144,7 @@ export default function ChatScreen() {
 
     return (
         <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
+            <KeyboardAvoidingView behavior='padding' className="flex-1">
                 <View className="flex-row px-[20px] justify-between items-center border-b" style={{ borderColor: colors.border, backgroundColor: colors.surface }}>
                     <TouchableOpacity onPress={() => router.back()} className="items-center">
                         <Ionicons name="arrow-back" size={26} color={colors.text} />

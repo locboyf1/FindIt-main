@@ -209,6 +209,7 @@ export const getUserById = async (userId: string) => {
         if (docSnapshot.exists()) {
             const data = docSnapshot.data();
             return {
+                id: docSnapshot.id,
                 ...data,
                 time: formatTime(data.createdAt),
             } as userType;

@@ -1,7 +1,7 @@
 import LoadingOverlay from "@/components/loading-layout";
 import { useAppTheme } from "@/context/ThemeContext";
 import { googleConfigure, loginAccount, loginWithApple, loginWithGithub, loginWithGoogle } from "@/services/user-service";
-import { AntDesign, Ionicons } from "@expo/vector-icons";
+import { AntDesign } from "@expo/vector-icons";
 import Constants, { AppOwnership } from 'expo-constants';
 import { Stack, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -88,6 +88,10 @@ export default function Login() {
         }
     };
 
+    const handleSocialLogin = (provider: string) => {
+        Alert.alert('Lỗi cấu hình', `${provider} Sign-In cần chạy bằng development build, không chạy trực tiếp trong Expo Go.`);
+    };
+
     const SocialButton = ({
         icon,
         label,
@@ -123,82 +127,101 @@ export default function Login() {
     );
 
     const renderWelcomeView = () => (
-        <View className="w-full">
+        <View className="w-full h-full items-center justify-center">
             {renderLogo()}
-
-            <View className="gap-3">
+            <View className="w-[80%] items-center gap-[30px]">
                 <TouchableOpacity
-                    className="h-[52px] w-full rounded-[14px] items-center justify-center"
-                    style={{ backgroundColor: colors.tint }}
+                    className="h-[50px] w-full rounded-[10px] items-center justify-center border"
+                    style={{ backgroundColor: colors.tint, borderColor: colors.border }}
                     onPress={() => setShowLoginForm(true)}
                 >
-                    <Text className="text-white text-base font-[Nunito-Bold]">Đăng nhập</Text>
+                    <Text className="text-white text-base font-medium">Đăng nhập</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                    className="h-[52px] w-full rounded-[14px] items-center justify-center border"
-                    style={{ backgroundColor: colors.surface, borderColor: colors.border }}
+                    className="h-[50px] w-full rounded-[10px] items-center justify-center"
+                    style={{ backgroundColor: colors.backgroundIcon }}
                     onPress={() => router.replace('/auth/register')}
                 >
-                    <Text className="text-base font-[Nunito-Bold]" style={{ color: colors.tint }}>Tạo tài khoản</Text>
+                    <Text className="text-base font-medium" style={{ color: colors.tint }}>Đăng ký</Text>
                 </TouchableOpacity>
             </View>
 
-            <View className="flex-row items-center my-8">
-                <View className="flex-1 h-px" style={{ backgroundColor: colors.border }} />
-                <Text className="mx-3 text-sm font-[Nunito-Regular]" style={{ color: colors.secondaryText }}>Hoặc tiếp tục với</Text>
-                <View className="flex-1 h-px" style={{ backgroundColor: colors.border }} />
+            <View className="flex-row items-center my-[50px]">
+                <View className="flex-1 h-px max-w-[20%]" style={{ backgroundColor: colors.border }} />
+                <Text className="mx-2.5 font-[Nunito-Regular]" style={{ color: colors.secondaryText }}>Hoặc</Text>
+                <View className="flex-1 h-px max-w-[20%]" style={{ backgroundColor: colors.border }} />
             </View>
 
-            <View className="gap-3">
-                <SocialButton icon="google" label="Google" onPress={handleGoogleLogin} />
-                <SocialButton icon="github" label="Github" onPress={handleGithubLogin} />
-                <SocialButton icon="apple" label="Apple" onPress={handleAppleLogin} />
+            <View className="w-[80%] items-center gap-5">
+                <TouchableOpacity
+                    className="flex-row h-[50px] w-full rounded-[10px] border-2 items-center justify-center"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border }}
+                    onPress={handleGoogleLogin}
+                >
+                    <AntDesign name="google" size={20} color={colors.text} />
+                    <Text className="ml-2.5 font-[Nunito-SemiBold]" style={{ color: colors.text }}>Đăng nhập với Google</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    className="flex-row h-[50px] w-full rounded-[10px] border-2 items-center justify-center"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border }}
+                    onPress={handleGithubLogin}
+                >
+                    <AntDesign name="github" size={20} color={colors.text} />
+                    <Text className="ml-2.5 font-[Nunito-SemiBold]" style={{ color: colors.text }}>Đăng nhập với Github</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    className="flex-row h-[50px] w-full rounded-[10px] border-2 items-center justify-center"
+                    style={{ backgroundColor: colors.surface, borderColor: colors.border }}
+                    onPress={handleAppleLogin}
+                >
+                    <AntDesign name="apple" size={20} color={colors.text} />
+                    <Text className="ml-2.5 font-[Nunito-SemiBold]" style={{ color: colors.text }}>Đăng nhập với Apple</Text>
+                </TouchableOpacity>
             </View>
         </View>
     );
 
     const renderLoginForm = () => (
-        <View className="w-full">
-            <TouchableOpacity onPress={() => setShowLoginForm(false)} className="w-11 h-11 rounded-2xl items-center justify-center mb-5" style={{ backgroundColor: colors.backgroundIcon }}>
-                <Ionicons name="arrow-back" size={22} color={colors.text} />
+        <View className="w-full h-full items-center justify-center">
+            <TouchableOpacity onPress={() => setShowLoginForm(false)} className="absolute top-0 left-5">
+                <AntDesign name="left" size={20} color={colors.text} />
             </TouchableOpacity>
 
             {renderLogo()}
 
-            <View className="gap-4">
-                <View>
-                    <Text className="font-[Nunito-Bold] mb-2" style={{ color: colors.text }}>Email</Text>
+            <View className="w-[80%] items-center gap-10">
+                <View className="w-full">
+                    <Text className="font-semibold mb-2 mt-[15px]" style={{ color: colors.text }}>Email</Text>
                     <TextInput
-                        className="h-[52px] border rounded-[14px] px-[15px] text-base w-full font-[Nunito-Regular]"
+                        className="h-[50px] border rounded-[10px] px-[15px] text-base w-full"
                         placeholder="john.doe@example.com"
-                        placeholderTextColor={colors.secondaryText}
+                        placeholderTextColor="#999"
                         value={email}
                         onChangeText={setEmail}
                         autoCapitalize="none"
                         keyboardType="email-address"
-                        style={{ borderColor: colors.border, color: colors.text, backgroundColor: colors.surface }}
+                        style={{ borderColor: colors.border, color: colors.text }}
                     />
                 </View>
-                <View>
-                    <Text className="font-[Nunito-Bold] mb-2" style={{ color: colors.text }}>Mật khẩu</Text>
+                <View className="w-full">
+                    <Text className="font-semibold mb-2 mt-[15px]" style={{ color: colors.text }}>Mật khẩu</Text>
                     <TextInput
-                        className="h-[52px] border rounded-[14px] px-[15px] text-base w-full font-[Nunito-Regular]"
-                        placeholder="Nhập mật khẩu"
-                        placeholderTextColor={colors.secondaryText}
+                        className="h-[50px] border rounded-[10px] px-[15px] text-base w-full"
+                        placeholder="********"
+                        placeholderTextColor="#999"
                         value={password}
                         onChangeText={setPassword}
                         secureTextEntry
-                        style={{ borderColor: colors.border, color: colors.text, backgroundColor: colors.surface }}
+                        style={{ borderColor: colors.border, color: colors.text }}
                     />
                 </View>
-
                 <TouchableOpacity
                     onPress={handleLogin}
-                    className="h-[52px] w-full rounded-[14px] items-center justify-center mt-2"
-                    style={{ backgroundColor: colors.tint }}
+                    className="h-[50px] w-full rounded-[10px] items-center justify-center border"
+                    style={{ backgroundColor: colors.tint, borderColor: colors.border }}
                     disabled={isLoading}
                 >
-                    <Text className="text-white text-base font-[Nunito-Bold]">Đăng nhập</Text>
+                    <Text className="text-white text-base font-medium">Đăng nhập</Text>
                 </TouchableOpacity>
             </View>
         </View>

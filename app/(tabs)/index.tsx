@@ -319,7 +319,7 @@ export default function HomeScreen() {
         contentContainerStyle={{ paddingBottom: 110 }}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={isLoading} onRefresh={onRefresh} colors={[Colors.light.tint]} tintColor={colors.tint} />
+          <RefreshControl refreshing={false} onRefresh={onRefresh} colors={[Colors.light.tint]} tintColor={colors.tint} />
         }
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.2}

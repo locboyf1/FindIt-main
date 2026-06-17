@@ -213,7 +213,7 @@ export default function AdminUsersScreen() {
                 keyExtractor={(item) => item.id}
                 renderItem={renderItem}
                 contentContainerStyle={{ padding: 20, paddingBottom: 60, flexGrow: 1 }}
-                refreshControl={<RefreshControl refreshing={isLoading} onRefresh={loadUsers} tintColor={colors.tint} />}
+                refreshControl={<RefreshControl refreshing={false} onRefresh={loadUsers} tintColor={colors.tint} />}
                 ListEmptyComponent={!isLoading ? (
                     <EmptyState icon="people-outline" title="Không có người dùng" message="Không tìm thấy tài khoản phù hợp với bộ lọc hiện tại." />
                 ) : null}

@@ -158,7 +158,7 @@ export default function AdminDashboardScreen() {
             <ScrollView
                 contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
                 showsVerticalScrollIndicator={false}
-                refreshControl={<RefreshControl refreshing={isLoading} onRefresh={loadDashboard} tintColor={colors.tint} />}
+                refreshControl={<RefreshControl refreshing={false} onRefresh={loadDashboard} tintColor={colors.tint} />}
             >
                 <Text className="text-lg font-[Nunito-Bold] mb-4" style={{ color: colors.text }}>Thống kê nhanh</Text>
 

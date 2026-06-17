@@ -17,6 +17,7 @@ import PostList from '@/components/post-list';
 import { auth } from "@/configs/firebase-config";
 import { Colors } from "@/constants/theme";
 import { DEFAULT_AVATAR } from "@/constants/user";
+import { useAppTheme } from "@/context/ThemeContext";
 import { getPostsByUserId } from "@/services/post-service";
 import { getUserById } from '@/services/user-service';
 
@@ -26,6 +27,7 @@ export default function UserProfileScreen() {
     const router = useRouter();
     const currentUserId = auth.currentUser?.uid;
     const isOwner = id === currentUserId;
+    const { colors } = useAppTheme();
 
     const [posts, setPosts] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -86,15 +88,17 @@ export default function UserProfileScreen() {
     };
 
     const renderHeader = () => (
-        <View className="items-center py-8 bg-white border-b border-gray-100 mb-4">
+        <View className="items-center py-8 border-b mb-4" style={{ backgroundColor: colors.surface, borderBottomColor: colors.border }}>
             <View className="relative">
                 <Image
                     source={userInfo.userAvatar ? { uri: userInfo.userAvatar } : DEFAULT_AVATAR}
-                    className="w-24 h-24 rounded-full border-4 border-gray-50 bg-gray-200"
+                    className="w-24 h-24 rounded-full border-4 bg-gray-200"
+                    style={{ borderColor: colors.border }}
                 />
                 {isOwner && (
                     <TouchableOpacity
-                        className="absolute bottom-0 right-0 bg-[#007AFF] p-2 rounded-full border-2 border-white shadow-sm"
+                        className="absolute bottom-0 right-0 p-2 rounded-full border-2"
+                        style={{ backgroundColor: colors.tint, borderColor: colors.surface }}
                         onPress={() => router.push('/settings/setting_account')}
                     >
                         <Ionicons name="pencil" size={14} color="white" />
@@ -102,33 +106,34 @@ export default function UserProfileScreen() {
                 )}
             </View>
 
-            <Text className="text-xl font-bold mt-4 text-gray-800">{userInfo.userName || 'Người dùng'}</Text>
-            <Text className="text-gray-500 text-sm">{isOwner ? 'Trang cá nhân của bạn' : 'Người dùng FindIt'}</Text>
+            <Text className="text-xl font-bold mt-4" style={{ color: colors.text }}>{userInfo.userName || 'Người dùng'}</Text>
+            <Text className="text-sm" style={{ color: colors.secondaryText }}>{isOwner ? 'Trang cá nhân của bạn' : 'Người dùng FindIt'}</Text>
 
             <View className="flex-row mt-6 w-full px-10 justify-around">
                 <View className="items-center">
-                    <Text className="text-md font-bold text-gray-800">{posts.length}</Text>
-                    <Text className="text-xs text-gray-400">Bài đăng</Text>
+                    <Text className="text-md font-bold" style={{ color: colors.text }}>{posts.length}</Text>
+                    <Text className="text-xs" style={{ color: colors.secondaryText }}>Bài đăng</Text>
                 </View>
-                <View className="w-[1px] h-8 bg-gray-100" />
+                <View className="w-[1px] h-8" style={{ backgroundColor: colors.border }} />
                 <View className="items-center">
-                    <Text className="text-md font-bold text-gray-800">
+                    <Text className="text-md font-bold" style={{ color: colors.text }}>
                         {userInfo.time}
                     </Text>
-                    <Text className="text-xs text-gray-400">Ngày tham gia</Text>
+                    <Text className="text-xs" style={{ color: colors.secondaryText }}>Ngày tham gia</Text>
                 </View>
             </View>
         </View>
     );
 
     return (
-        <SafeAreaView className="flex-1 bg-gray-50" edges={['bottom']}>
+        <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }} edges={['bottom']}>
             <Stack.Screen options={{
                 headerShown: true,
                 title: isOwner ? 'Tường của tôi' : 'Trang cá nhân',
                 headerShadowVisible: false,
-                headerTitleStyle: { fontWeight: 'bold' },
-                headerStyle: { backgroundColor: '#fff' }
+                headerTitleStyle: { fontWeight: 'bold', color: colors.text },
+                headerStyle: { backgroundColor: colors.surface },
+                headerTintColor: colors.tint,
             }} />
 
             <FlatList
@@ -142,8 +147,8 @@ export default function UserProfileScreen() {
                 ListEmptyComponent={
                     !isLoading ? (
                         <View className="items-center justify-center py-20">
-                            <Ionicons name="document-text-outline" size={60} color="#ddd" />
-                            <Text className="text-gray-400 mt-4 text-center px-10">
+                            <Ionicons name="document-text-outline" size={60} color={colors.border} />
+                            <Text className="mt-4 text-center px-10" style={{ color: colors.secondaryText }}>
                                 {isOwner ? "Bạn chưa có bài đăng nào. Hãy bắt đầu chia sẻ để giúp đỡ mọi người nhé!" : "Người dùng này chưa có bài đăng công khai nào."}
                             </Text>
                         </View>

@@ -213,7 +213,7 @@ export default function AdminPostsScreen() {
                 keyExtractor={(item) => item.id}
                 renderItem={renderItem}
                 contentContainerStyle={{ padding: 20, paddingBottom: 60, flexGrow: 1 }}
-                refreshControl={<RefreshControl refreshing={isLoading} onRefresh={loadPosts} tintColor={colors.tint} />}
+                refreshControl={<RefreshControl refreshing={false} onRefresh={loadPosts} tintColor={colors.tint} />}
                 ListEmptyComponent={!isLoading ? (
                     <EmptyState icon="newspaper-outline" title="Không có bài viết" message="Không tìm thấy bài viết phù hợp với bộ lọc hiện tại." />
                 ) : null}

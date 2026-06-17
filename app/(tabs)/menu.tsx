@@ -168,7 +168,7 @@ export default function MenuScreen() {
                 <View className="px-5 mb-8">
                     <TouchableOpacity
                         activeOpacity={0.9}
-                        onPress={() => { }}
+                        onPress={() => { router.push({pathname: '/user/user', params: {id: user.id}})}}
                         className="rounded-[20px] p-5 flex-row items-center shadow-sm border"
                         style={{ backgroundColor: colors.surface, borderColor: colors.border }}
                     >
@@ -197,7 +197,7 @@ export default function MenuScreen() {
                                 {user?.userName || 'Người dùng FindIt'}
                             </Text>
                             <Text className="text-sm font-[Nunito-Regular]" style={{ color: colors.secondaryText }}>
-                                {user?.email || 'user@finditapp.com'}
+                                {user?.email || ''}
                             </Text>
                         </View>
                         <Ionicons name="chevron-forward-outline" size={20} color={colors.secondaryText} />
@@ -296,7 +296,7 @@ export default function MenuScreen() {
                         style={{ backgroundColor: isDarkMode ? '#2C1B1B' : '#FEF2F2', borderColor: isDarkMode ? '#452323' : '#FEE2E2' }}
                     >
                         <Ionicons name="log-out-outline" size={22} color="#EF4444" />
-                        <Text className="ml-3 text-base font-[Nunito-Bold] text-red-500">
+                        <Text className="ml-1 font-[Nunito-Bold] text-red-500">
                             Đăng xuất
                         </Text>
                     </TouchableOpacity>
